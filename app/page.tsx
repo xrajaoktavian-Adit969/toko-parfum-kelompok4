@@ -1,3 +1,5 @@
+import { daftarParfum } from "./parfum";
+
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-4xl p-10">
@@ -7,7 +9,15 @@ export default function Home() {
       </p>
 
       <h2 className="mt-12 text-2xl font-semibold">Koleksi Kami</h2>
-      <p className="mt-2">Daftar parfum akan tampil di sini.</p>
+      <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
+        {daftarParfum.map((parfum) => (
+          <li key={parfum.id} className="rounded-lg border p-4">
+            <h3 className="font-semibold">{parfum.nama}</h3>
+            <p className="text-sm">{parfum.kategori}</p>
+            <p className="mt-2">Rp {parfum.harga.toLocaleString("id-ID")}</p>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }
