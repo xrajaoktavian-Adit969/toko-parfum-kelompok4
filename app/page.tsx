@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { daftarParfum } from "./parfum";
 
 export default function Home() {
@@ -12,7 +13,9 @@ export default function Home() {
       <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3">
         {daftarParfum.map((parfum) => (
           <li key={parfum.id} className="rounded-lg border p-4">
-            <h3 className="font-semibold">{parfum.nama}</h3>
+            <h3 className="font-semibold">
+              <Link href={`/produk/${parfum.id}`}>{parfum.nama}</Link>
+            </h3>
             <p className="text-sm">{parfum.kategori}</p>
             <p className="mt-2">Rp {parfum.harga.toLocaleString("id-ID")}</p>
           </li>
