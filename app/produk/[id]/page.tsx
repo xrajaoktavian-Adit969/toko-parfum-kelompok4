@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { daftarParfum } from "../../parfum";
+import TombolKeranjang from "../../tombol-keranjang";
 
 export function generateStaticParams() {
   return daftarParfum.map((parfum) => ({ id: String(parfum.id) }));
@@ -15,6 +16,7 @@ export default async function DetailParfum({ params }: { params: Promise<{ id: s
       <h1 className="text-4xl font-bold">{parfum.nama}</h1>
       <p className="mt-4">{parfum.kategori}</p>
       <p className="mt-2">Rp {parfum.harga.toLocaleString("id-ID")}</p>
+      <TombolKeranjang />
     </main>
   );
 }
